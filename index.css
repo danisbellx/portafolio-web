@@ -1,0 +1,21 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #3B5D8B;
+}
+
+nav {
+    background-color: #2F67B6;
+}
+
+aside {
+    background-color: #506b91;
+}
+
+footer {
+    background-color: #3B5D8B;
+}
