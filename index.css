@@ -1,4 +1,3 @@
-
 @font-face {
     font-family: 'Designer';
     src: url('Tipografías/Designer.otf') format('opentype');
@@ -9,41 +8,171 @@
     src: url('Tipografías/MADE Tommy Soft Bold PERSONAL USE.otf') format('opentype');
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+/* Base resets */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    text-align: center;
     font-family: 'MADE Tommy Soft Bold', sans-serif;
-    color: #FFFFFF;
 }
 
+body {
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* Sections backgrounds */
 nav, aside {
     background-color: #74B841;
+    color: #FFFFFF;
+    border-radius: 0;
+}
+
+nav ul li a, aside ul li h3 {
+    color: #FFFFFF;
 }
 
 header, footer {
     background-color: #3452A0;
+    color: #FFFFFF;
 }
 
+/* Aesthetic Buttons */
 .btn-primary {
     background-color: #3452A0;
     border-color: #3452A0;
     color: #FFFFFF;
+    border-radius: 30px;
+    padding: 12px 20px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    width: 100%;
+    display: block;
+    white-space: normal;
 }
 
 .btn-primary:hover, 
 .btn-primary:focus, 
 .btn-primary:active {
-    background-color: #263e7c;
-    border-color: #263e7c;
-    color: #FFFFFF;
+    background-color: #263e7c !important;
+    border-color: #263e7c !important;
+    color: #FFFFFF !important;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
 }
 
+/* Header typography */
 header h1 {
     font-family: 'Designer', sans-serif;
-    font-size: 3.5rem;
+    font-size: clamp(2rem, 5vw, 3.5rem);
     font-weight: normal;
-    padding: 15px 0;
+    padding: 20px 0;
     letter-spacing: 1px;
+    margin: 0;
+    text-align: center;
+}
+
+/* Documents / Iframes / Video */
+.doc-iframe, video {
+    width: 100%;
+    height: 800px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    border: none;
+    background-color: #fff;
+    display: block;
+    margin-bottom: 2rem;
+    scroll-margin-top: 100px;
+}
+
+video {
+    height: auto;
+    max-height: 800px;
+}
+
+/* Aside Typography */
+aside h3 {
+    font-size: 1.1rem;
+    padding: 12px 10px;
+    margin: 0;
+    text-align: center;
+}
+
+/* Footer Logo */
+.footer-logo {
+    max-width: 100%;
+    height: auto;
+    max-height: 100px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 991.98px) {
+    .doc-iframe {
+        height: 600px;
+    }
+    aside {
+        border-radius: 12px;
+        margin: 15px;
+        padding-bottom: 15px;
+    }
+    
+    /* Nav Sticky on Mobile */
+    nav {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1020 !important;
+        border-radius: 0 0 12px 12px !important;
+        margin: 0 !important;
+        padding: 15px !important;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15) !important;
+    }
+    nav .sticky-lg-top {
+        position: static !important;
+    }
+    nav ul {
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        gap: 15px !important;
+        padding-bottom: 8px !important;
+        margin-bottom: 0 !important;
+    }
+    nav ul::-webkit-scrollbar {
+        height: 6px;
+    }
+    nav ul::-webkit-scrollbar-thumb {
+        background: rgba(255,255,255,0.4);
+        border-radius: 10px;
+    }
+    nav ul li {
+        flex: 0 0 auto !important;
+    }
+    nav .btn-primary {
+        width: auto !important;
+        white-space: nowrap !important;
+        display: inline-block !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .doc-iframe {
+        height: 450px;
+    }
+    header h1 {
+        font-size: 1.8rem;
+    }
+    .btn-primary {
+        font-size: 0.85rem;
+        padding: 10px 15px;
+    }
 }
